@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+table{
+    width:75%;
+    margin:auto;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+th, td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background-color:#4CAF50;
+    color:white;
+}
+
+tr:nth-child(even){
+    background-color:#f2f2f2;
+}
+
+tr:hover{
+    background-color:#e9e9e9;
+}
+
+img{
+    border-radius:5px;
+}
+
+a{
+    text-decoration:none;
+    padding:6px 12px;
+    border-radius:4px;
+    font-size:14px;
+}
+
+a:first-child{
+    background-color:#28a745;
+    color:white;
+}
+
+a:last-child{
+    background-color:#dc3545;
+    color:white;
+}
+
+a:hover{
+    opacity:0.8;
+}
+    </style>
+</head>
+<body>
+    <h1>Product List</h1>
+   <table>
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.quantity }}</td>
+        <td><img src="{{ product.image.url }}" alt="{{ product.name }}" width="100"></td>
+        <td><a href="{% url 'edit_product' product.id %}">Edit</a> | <a href="{% url 'delete_product' product.id %}">Delete</a></td>
+    </tr>
+    {% endfor %}    
+   </table>
+</body>
+</html>

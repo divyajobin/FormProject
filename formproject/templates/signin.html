@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#74ebd5,#ACB6E5);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-box{
+    background:white;
+    padding:40px;
+    width:320px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+input:focus{
+    border-color:#4CAF50;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+{% for message in messages %}
+    <div class="message">{{ message }}</div>
+{% endfor %}
+<h2>Login Form</h2>
+
+<form action="{% url 'signin' %}" method="post">
+{% csrf_token %}
+
+<label>Username</label>
+<input type="text" name="username" placeholder="Enter Username">
+
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter Password">
+
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
